@@ -1,129 +1,194 @@
+/* =========================================
+   1. VARIABEL DASAR (LIGHT MODE + DEFAULT KUNING)
+   ========================================= */
 :root {
-  --bg-black-900: #f2f2fc;
-  --bg-black-100: #fdf9ff;
-  --bg-black-50: #e8dfec;
-  --text-black-900: #302e4d;
-  --text-black-700: #504e70;
+  --jg-bg: #f8fafc;
+  --jg-surface: #ffffff;
+  --jg-border: rgba(15, 23, 42, 0.12);
+  --jg-text: #0f172a;
+  --jg-muted: #475569;
+
+  /* Default Aksen: Kuning (Amber) */
+  --jg-accent: #d97706;
+  --jg-accent-hover: #b45309;
+  --jg-accent-soft: rgba(217, 119, 6, 0.12);
+
+  /* Alias agar var(--jg-aksen) juga langsung berfungsi */
+  --jg-aksen: var(--jg-accent);
 }
+
+/* =========================================
+   2. VARIABEL DARK MODE
+   ========================================= */
+body.dark-mode {
+  --jg-bg: #0b1120;
+  --jg-surface: #111827;
+  --jg-border: rgba(148, 163, 184, 0.16);
+  --jg-text: #e2e8f0;
+  --jg-muted: #94a3b8;
+}
+
+/* =========================================
+   3. PILIHAN WARNA AKSEN (KUNING, MERAH, HIJAU)
+   ========================================= */
+/* Kuning */
+[data-accent="yellow"] {
+  --jg-accent: #d97706;
+  --jg-accent-hover: #b45309;
+  --jg-accent-soft: rgba(217, 119, 6, 0.14);
+}
+body.dark-mode[data-accent="yellow"] {
+  --jg-accent: #f59e0b;
+  --jg-accent-hover: #d97706;
+}
+
+/* Merah */
+[data-accent="red"] {
+  --jg-accent: #dc2626;
+  --jg-accent-hover: #b91c1c;
+  --jg-accent-soft: rgba(220, 38, 38, 0.14);
+}
+body.dark-mode[data-accent="red"] {
+  --jg-accent: #ef4444;
+  --jg-accent-hover: #dc2626;
+}
+
+/* Hijau */
+[data-accent="green"] {
+  --jg-accent: #16a34a;
+  --jg-accent-hover: #15803d;
+  --jg-accent-soft: rgba(22, 163, 74, 0.14);
+}
+body.dark-mode[data-accent="green"] {
+  --jg-accent: #22c55e;
+  --jg-accent-hover: #16a34a;
+}
+
+/* Hijau */
+[data-accent="blue"] {
+  --jg-accent: #1684a3;
+  --jg-accent-hover: #157080;
+  --jg-accent-soft: rgba(22, 95, 163, 0.14);
+}
+body.dark-mode[data-accent="blue"] {
+  --jg-accent: #2297c5;
+  --jg-accent-hover: #1676a3;
+}
+
+/* =========================================
+   4. STYLING TOMBOL & PANEL SWITCHER
+   ========================================= */
+body {
+  background-color: var(--jg-bg);
+  color: var(--jg-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
 .styleSwitcher {
   position: fixed;
-  right: 0;
-  top: 0;
-  padding: 15px;
-  width: 200px;
-  border: 1px solid var(--bg-black-50);
-  background: var(--bg-black-100);
-  z-index: 101;
-  border-radius: 5px;
-  transition: all 0.3s ease;
-  transform: translateX(100%);
-}
-.styleSwitcher.open {
-  transform: translateX(-15px);
-}
-.styleSwitcher .s-icon {
-  position: absolute;
-  right: 100%;
-  margin-right: 25px;
-  cursor: pointer;
-  border-radius: 50%;
-}
-.styleSwitcher .s-icon svg {
-  width: 30;
-  min-height: 30;
-  background: var(--bg-black-900);
-  border-radius: 50%;
-  padding: 5px;
-  stroke: var(--skin-color);
-  transition: 0.5s ease-out;
-}
-.styleSwitcher .s-icon svg:hover {
-  background: var(--text-black-900);
-  stroke: var(--bg-black-900);
-  box-shadow: 0 0 20px var(--text-black-900);
-}
-.styleSwitcher .s-icon svg.sun {
-  display: block;
-}
-.styleSwitcher .s-icon svg.sun.active {
-  display: none;
-}
-.styleSwitcher .s-icon svg.moon {
-  display: none;
-}
-.styleSwitcher .s-icon svg.moon.active {
-  display: block;
-}
-
-.styleSwitcher .styleSwitcherToggler {
-  top: 0;
-}
-.styleSwitcher .dayNight {
-  top: 55px;
-}
-
-.styleSwitcher .menuBar {
-  top: 100px;
-  display: none;
-}
-.styleSwitcher h4 {
-  margin: 0 0 10px;
-  color: var(--text-black-700);
-  font-size: 16px;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-.styleSwitcher .colors {
+  right: 20px;
+  top: 20px;
+  z-index: 999;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
 }
-.styleSwitcher .colors span {
-  display: inline-block;
-  height: 30px;
-  width: 30px;
+
+.switcher-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.s-icon {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1px solid red;
+  background-color: var(--jg-surface);
+  border: 1px solid var(--jg-border);
+  color: var(--jg-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: 0.5s ease-out;
+  transition: all 0.25s ease;
 }
-.styleSwitcher .color-1 {
-  background: #ff03b3;
+
+.s-icon:hover {
+  border-color: var(--jg-aksen);
+  color: var(--jg-aksen);
 }
-.styleSwitcher .color-1:hover {
-  background: #fc9ddf;
-  box-shadow: 0 0 20px var(--text-black-900);
-  border: none;
+
+/* Rotasi panah saat panel warna dibuka */
+.styleSwitcher.open .styleSwitchToggler i {
+  transform: rotate(180deg);
 }
-.styleSwitcher .color-2 {
-  background: #03af28;
+.styleSwitchToggler i {
+  transition: transform 0.3s ease;
 }
-.styleSwitcher .color-2:hover {
-  background: #90f3a1;
-  box-shadow: 0 0 20px var(--text-black-900);
-  border: none;
+
+/* Atur tampilan gambar moon & sun */
+.dayNight img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }
-.styleSwitcher .color-3 {
-  background: #02f7c2;
+.dayNight .sun {
+  display: none;
 }
-.styleSwitcher .color-3:hover {
-  background: #7ef8de;
-  box-shadow: 0 0 20px var(--text-black-900);
-  border: none;
+.dayNight .moon.checked {
+  display: none;
 }
-.styleSwitcher .color-4 {
-  background: #cff303;
+.dayNight .sun.checked {
+  display: block;
 }
-.styleSwitcher .color-4:hover {
-  background: #8f9e03;
-  box-shadow: 0 0 20px var(--text-black-900);
-  border: none;
+
+/* Kotak Pilihan Warna (Tersembunyi secara default) */
+.color-panel {
+  background-color: var(--jg-surface);
+  border: 1px solid var(--jg-border);
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  display: none;
 }
-.styleSwitcher .color-5 {
-  background: #a00471;
+
+.styleSwitcher.open .color-panel {
+  display: block;
 }
-.styleSwitcher .color-5:hover {
-  background: #965081;
-  box-shadow: 0 0 20px var(--text-black-900);
-  border: none;
+
+.panel-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--jg-muted);
+  margin-bottom: 8px;
 }
+
+.color-options {
+  display: flex;
+  gap: 10px;
+}
+
+.color-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.color-btn:hover {
+  transform: scale(1.12);
+}
+
+.color-btn.active {
+  border-color: var(--jg-text);
+  transform: scale(1.12);
+}
+
+.color-yellow { background-color: #f59e0b; }
+.color-red    { background-color: #ef4444; }
+.color-green  { background-color: #22c55e; }
+.color-blue  { background-color: #2276c5; }
